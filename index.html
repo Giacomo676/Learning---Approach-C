@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fraction Practice MVP — Approach C</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Approach C</p>
+        <h1>Fraction comparison practice</h1>
+        <p class="subhead">Build confidence by practising one comparison skill at a time. Choose a focus area, work through a short set and get quick visual help whenever you need it.</p>
+      </div>
+      <div class="topbar-actions">
+        <button class="ghost-btn" id="restartAllBtn" type="button">Restart</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel dashboard-panel" id="dashboardPanel">
+        <div class="panel-head panel-head-stack">
+          <div>
+            <p class="mini-label">Skill map</p>
+            <h2>Pick where to focus</h2>
+          </div>
+          <p class="section-copy">Each skill covers a different way to compare fractions. Start with the recommended skill or choose the one you want to practise next.</p>
+        </div>
+
+        <div class="overview-grid">
+          <article class="overview-card">
+            <p class="mini-label">Today’s goal</p>
+            <h3>Complete 2 skill checks</h3>
+            <p>Finish two short rounds to build fluency and see where you are improving.</p>
+          </article>
+          <article class="overview-card">
+            <p class="mini-label">Your progress</p>
+            <h3><span id="skillsComplete">0</span> / 4 skills moving forward</h3>
+            <p>Progress updates after each round so you can see what is getting stronger.</p>
+          </article>
+          <article class="overview-card">
+            <p class="mini-label">Recommended next</p>
+            <h3 id="recommendedSkillName">Compare with 1/2</h3>
+            <p id="recommendedSkillReason">A good next step for checking whether a fraction is less than or greater than one-half.</p>
+          </article>
+        </div>
+
+        <div class="skills-grid" id="skillsGrid"></div>
+      </section>
+
+      <section class="panel practice-panel hidden" id="practicePanel">
+        <div class="panel-head">
+          <div>
+            <p class="mini-label">Current round</p>
+            <h2 id="practiceHeading">Skill practice</h2>
+          </div>
+          <div class="practice-stats">
+            <div class="stat-pill">
+              <span class="stat-label">Round</span>
+              <strong id="roundCount">1 / 4</strong>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-label">Correct</span>
+              <strong id="correctCount">0</strong>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-label">Mastery</span>
+              <strong id="masteryLevel">Starting</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="roundProgress"></div>
+        </div>
+
+        <div class="practice-grid">
+          <section class="problem-card">
+            <div class="problem-topline">
+              <span class="skill-chip" id="skillChip">Same denominator</span>
+              <span class="problem-counter" id="problemCounter">Problem 1</span>
+            </div>
+
+            <h3 id="promptText">Which fraction is greater?</h3>
+            <p class="prompt-support" id="promptSupport">Choose the fraction that has the greater value.</p>
+
+            <div class="choice-row" id="choiceRow">
+              <button class="fraction-btn" type="button" id="leftChoice">
+                <span class="fraction-value" id="leftChoiceText">7/10</span>
+              </button>
+              <button class="fraction-btn" type="button" id="rightChoice">
+                <span class="fraction-value" id="rightChoiceText">4/10</span>
+              </button>
+            </div>
+
+            <div class="feedback-card hidden" id="feedbackCard">
+              <p class="feedback-label" id="feedbackLabel">Take another look</p>
+              <h4 id="feedbackTitle">Here’s a quick way to compare these</h4>
+              <p id="feedbackBody">When the denominators match, the fraction with the larger numerator is greater.</p>
+
+              <div class="visual-card">
+                <div class="visual-bars" id="visualBars"></div>
+                <p class="visual-caption" id="visualCaption">Both fractions are split into the same number of parts, so the one with more shaded parts is greater.</p>
+              </div>
+
+              <div class="feedback-actions">
+                <button class="primary-btn" type="button" id="continueBtn">Continue</button>
+              </div>
+            </div>
+          </section>
+
+          <aside class="support-card">
+            <div class="portrait-panel">
+              <div class="portrait-line portrait-line-one"></div>
+              <div class="portrait-line portrait-line-two"></div>
+              <div class="portrait-line portrait-line-three"></div>
+            </div>
+            <p class="mini-label">Learning buddies</p>
+            <h3 id="buddyName">Hypatia</h3>
+            <p id="buddyCopy">Helps you slow down, notice what is changing and explain the comparison clearly.</p>
+            <ul class="support-list">
+              <li>Focus on one pattern at a time</li>
+              <li>Use the visual only when you need it</li>
+              <li>Build understanding before speed</li>
+            </ul>
+          </aside>
+        </div>
+      </section>
+
+      <section class="panel summary-panel hidden" id="summaryPanel">
+        <div class="panel-head panel-head-stack">
+          <div>
+            <p class="mini-label">Round complete</p>
+            <h2 id="summaryHeading">Nice work</h2>
+          </div>
+          <p class="section-copy" id="summaryCopy">You finished a short round and built more confidence on this skill.</p>
+        </div>
+
+        <div class="summary-grid">
+          <article class="overview-card">
+            <p class="mini-label">This round</p>
+            <h3 id="summarySkillName">Compare with 1/2</h3>
+            <p id="summarySkillResult">You answered 3 out of 4 correctly and recovered well after feedback.</p>
+          </article>
+          <article class="overview-card">
+            <p class="mini-label">Mastery update</p>
+            <h3 id="summaryMastery">Developing</h3>
+            <p id="summaryMasteryCopy">You are getting more consistent on this skill, but a little more practice will help.</p>
+          </article>
+          <article class="overview-card">
+            <p class="mini-label">Suggested next</p>
+            <h3 id="nextSkillName">Unlike fractions</h3>
+            <p id="nextSkillReason">Try a new comparison type now that you have warmed up with a clearer pattern.</p>
+          </article>
+        </div>
+
+        <div class="summary-actions">
+          <button class="secondary-btn" type="button" id="backToMapBtn">Back to skill map</button>
+          <button class="primary-btn" type="button" id="startNextSkillBtn">Start recommended skill</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <template id="skillCardTemplate">
+    <button class="skill-card" type="button">
+      <div class="skill-card-top">
+        <span class="mini-label skill-tag">Skill</span>
+        <span class="mastery-badge">Starting</span>
+      </div>
+      <h3 class="skill-title">Same denominator</h3>
+      <p class="skill-description">Compare fractions with the same number on the bottom.</p>
+      <div class="meter-block">
+        <div class="meter-track"><div class="meter-fill"></div></div>
+        <span class="meter-text">0%</span>
+      </div>
+      <p class="skill-reason">A clear place to begin.</p>
+    </button>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
